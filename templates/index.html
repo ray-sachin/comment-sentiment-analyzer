@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SentimentAI | Comment Analysis Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <span class="logo-icon">✨</span>
+                <h1>Sentiment<span>AI</span></h1>
+            </div>
+            <p class="subtitle">Advanced Comment Classification System</p>
+        </header>
+
+        <main>
+            <section class="input-section glass">
+                <div class="input-header">
+                    <h2>Analyze Comment</h2>
+                    <span class="status-badge" id="model-status">Model Ready</span>
+                </div>
+                
+                <textarea id="comment-input" placeholder="Type or paste a comment here to see logic in action..."></textarea>
+                
+                <div class="advanced-params">
+                    <button class="toggle-advanced" id="toggle-advanced">Advanced Parameters ▾</button>
+                    <div class="params-grid hidden" id="advanced-grid">
+                        <div class="param-group">
+                            <label>Upvotes</label>
+                            <input type="number" id="upvote" value="0">
+                        </div>
+                        <div class="param-group">
+                            <label>Downvotes</label>
+                            <input type="number" id="downvote" value="0">
+                        </div>
+                        <div class="param-group">
+                            <label>Race</label>
+                            <select id="race">
+                                <option value="unknown">Unknown/Missing</option>
+                                <option value="white">White</option>
+                                <option value="black">Black</option>
+                                <option value="asian">Asian</option>
+                                <option value="latino">Latino</option>
+                                <option value="none">None</option>
+                            </select>
+                        </div>
+                        <div class="param-group">
+                            <label>Religion</label>
+                            <select id="religion">
+                                <option value="unknown">Unknown/Missing</option>
+                                <option value="christian">Christian</option>
+                                <option value="muslim">Muslim</option>
+                                <option value="jewish">Jewish</option>
+                                <option value="atheist">Atheist</option>
+                                <option value="none">None</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="analyze-btn" class="primary-btn">
+                    <span class="btn-text">Run Analysis</span>
+                    <div class="loader hidden"></div>
+                </button>
+            </section>
+
+            <section class="results-section glass hidden" id="results">
+                <div class="result-header">
+                    <div class="result-label-group">
+                        <span class="result-icon" id="res-icon">😊</span>
+                        <div>
+                            <h3 id="res-label">Neutral/Positive</h3>
+                            <p>Primary Classification</p>
+                        </div>
+                    </div>
+                    <div class="confidence-score">
+                        <span id="res-confidence">98%</span>
+                        <p>Confidence</p>
+                    </div>
+                </div>
+
+                <div class="probability-bars">
+                    <h4>Probability Distribution</h4>
+                    <div class="bar-item">
+                        <div class="bar-labels">
+                            <span>Neutral/Positive</span>
+                            <span id="prob-0">0%</span>
+                        </div>
+                        <div class="bar-bg"><div class="bar-fill" id="fill-0" style="background: #10b981;"></div></div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-labels">
+                            <span>Toxic/Offensive</span>
+                            <span id="prob-1">0%</span>
+                        </div>
+                        <div class="bar-bg"><div class="bar-fill" id="fill-1" style="background: #ef4444;"></div></div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-labels">
+                            <span>Constructive</span>
+                            <span id="prob-2">0%</span>
+                        </div>
+                        <div class="bar-bg"><div class="bar-fill" id="fill-2" style="background: #3b82f6;"></div></div>
+                    </div>
+                    <div class="bar-item">
+                        <div class="bar-labels">
+                            <span>Spam/Link</span>
+                            <span id="prob-3">0%</span>
+                        </div>
+                        <div class="bar-bg"><div class="bar-fill" id="fill-3" style="background: #f59e0b;"></div></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Powered by LightGBM Ensemble & TF-IDF Vectorization</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
